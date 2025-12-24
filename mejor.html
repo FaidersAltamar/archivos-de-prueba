@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<base href="">
+	<base href="">
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="google" value="notranslate">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<!-- Meta Pixel Code -->
+	<script>
+	!function(f,b,e,v,n,t,s)
+	{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+	n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+	if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+	n.queue=[];t=b.createElement(e);t.async=!0;
+	t.src=v;s=b.getElementsByTagName(e)[0];
+	s.parentNode.insertBefore(t,s)}(window, document,'script',
+	'https://connect.facebook.net/en_US/fbevents.js');
+	fbq('init', '1356739065130611');
+	fbq('track', 'PageView');
+	</script>
+	<noscript>
+	<img height="1" width="1" style="display:none"
+	src="https://www.facebook.com/tr?id=1356739065130611&ev=PageView&noscript=1"/>
+	</noscript>
+	<!-- End Meta Pixel Code -->
+	<style>
+	html{font-family:sans-serif;height:100%;font-size:62.5%}body{margin:0;position:relative;font-family:"Open Sans",sans-serif,arial;font-size:2rem;min-width:320px;height:100%;color:#fff;background:#1c1c1c}body::before{content:'';position:fixed;top:0;left:0;width:100%;height:100%;background-color:rgba(0,0,0,0.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:2;pointer-events:none}.wrap{position:relative;z-index:1;height:100%;text-align:center}.steps-box{position:relative;z-index:0;display:inline-block;vertical-align:middle;width:100%;margin:0 auto}div[style*="position:fixed"]{z-index:3}*{box-sizing:border-box;margin:0;padding:0}img{border:none;max-width:100%}.steps .step{position:relative;display:none}.steps .step:first-child{display:block}.start{text-align:center;width:100%;position:relative}.start iframe{width:100%;height:100vh;border:none;position:relative;z-index:1}.steps-box,.steps,.step,ul{height:100%;width:100%}ul{margin:0;padding:0}@media (max-width:500px){html{font-size:53%}}@media (max-width:400px){html{font-size:40%}}
+	</style>
+	<meta name="viewport" content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0, width=device-width">
+	<meta name="apple-mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-status-bar-style" content="black">
+	<meta name="format-detection" content="telephone=no">
+	<title>Estamos Cargando una Oferta para ti...</title>
+</head>
+
+<body class="en ltr">
+	<div class="wrap">
+		<div class="steps-box">
+			<div class="steps">
+				<ul>
+					<li class="step">
+						<div class="start">
+							<!-- 
+							=============================================
+							IMPORTANTE: 
+							Reemplazar la URL siguiente con la URL de tu oferta
+							=============================================
+							-->
+							<iframe 
+								id="mainIframe"
+								src="https://freefunnels2.funnelish.com/pythongel/alargamientodelpene" 
+								style="width: 100%; height: 100vh; border: none;"
+								scrolling="yes"
+								title="Python Gel"
+							></iframe>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div class="modern-modal" id="modernModal">
+		<div class="modal-content">
+			<div class="modal-header">
+				<span class="modal-emoji" aria-hidden="true">
+					<img src="https://scale.com.co/wp-content/uploads/2025/06/notificacion.png" alt="Campana" class="bell-img" />
+				</span>
+				<h2>¡Espera! Oferta especial para <span id="userCity">tu ciudad</span></h2>
+			</div>
+			<div class="modal-body">
+				<p>¡Aprovecha un <b>descuento exclusivo solo por hoy</b> para los habitantes de tu zona!</p>
+				<div class="countdown-text" id="countdownText">Redirigiendo en <span id="countdown">5</span> segundos…</div>
+			</div>
+			<button class="modal-btn" onclick="redirectToIframeUrl()">Ver Oferta</button>
+		</div>
+	</div>
+	<style>
+		.modern-modal {
+			position: fixed;
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%) scale(1);
+			z-index: 1000;
+			min-width: 320px;
+			max-width: 95vw;
+			width: 350px;
+			background: #fff;
+			border-radius: 28px;
+			color: #222;
+			animation: modalIn 0.7s cubic-bezier(.68,-0.55,.27,1.55);
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			padding: 0;
+			border: none;
+			box-shadow: 0 8px 32px 0 rgba(31,38,135,0.18);
+			overflow: visible;
+		}
+		.modern-modal::before {
+			content: '';
+			position: absolute;
+			top: -6px; left: -6px; right: -6px; bottom: -6px;
+			border-radius: 34px;
+			padding: 0;
+			z-index: 2;
+			pointer-events: none;
+			background: linear-gradient(90deg, #ff6b6b, #feca57, #44a08d, #667eea, #ff6b6b);
+			background-size: 400% 400%;
+			border: 6px solid transparent;
+			-webkit-mask: 
+				linear-gradient(#fff 0 0) content-box, 
+				linear-gradient(#fff 0 0);
+			-webkit-mask-composite: xor;
+			mask-composite: exclude;
+			animation: borderMove 3s linear infinite;
+		}
+		@keyframes borderMove {
+			0% { background-position: 0% 50%; }
+			100% { background-position: 100% 50%; }
+		}
+		@keyframes modalIn {
+			0% { opacity: 0; transform: translate(-50%, -60%) scale(0.85); }
+			100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+		}
+		.modal-content {
+			width: 100%;
+			padding: 28px 24px 24px 24px;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+		}
+		.modal-header {
+			text-align: center;
+			margin-bottom: 10px;
+		}
+		.modal-emoji {
+			font-size: 2.5em;
+			display: block;
+			margin-bottom: 8px;
+			animation: bellShake 1.2s infinite;
+		}
+		@keyframes bellShake {
+			0%, 100% { transform: rotate(0deg); }
+			20% { transform: rotate(-15deg); }
+			40% { transform: rotate(10deg); }
+			60% { transform: rotate(-8deg); }
+			80% { transform: rotate(8deg); }
+		}
+		.modal-header h2 {
+			font-size: 1.25em;
+			font-weight: 700;
+			color: #dc1f2e;
+			margin: 0;
+			letter-spacing: 0.5px;
+		}
+		.modal-body {
+			font-size: 0.98em;
+			color: #222;
+			margin-bottom: 18px;
+			text-align: center;
+		}
+		.modal-body b, .modal-body strong {
+			font-weight: 700;
+			color: #111;
+		}
+		.modal-body .city {
+			font-weight: 700;
+			color: #dc1f2e;
+		}
+		.modal-btn {
+			width: 100%;
+			background: linear-gradient(90deg, #ff6b6b, #feca57);
+			color: #fff;
+			border: none;
+			border-radius: 16px;
+			padding: 16px 0;
+			font-size: 1.15em;
+			font-weight: 700;
+			cursor: pointer;
+			box-shadow: 0 4px 16px rgba(255,107,107,0.15);
+			transition: background 0.2s, transform 0.2s;
+			margin-top: 8px;
+			letter-spacing: 0.5px;
+		}
+		.modal-btn:hover {
+			background: linear-gradient(90deg, #feca57, #ff6b6b);
+			transform: translateY(-2px) scale(1.03);
+		}
+		@media (max-width: 500px) {
+			.modern-modal { width: 95vw; min-width: 0; }
+			.modal-content { padding: 18px 8px 18px 8px; }
+			.modal-header h2 { font-size: 1.1em; }
+		}
+		.countdown-text {
+			margin-top: 10px;
+			font-size: 0.95em;
+			color: #dc1f2e;
+			font-weight: 600;
+			letter-spacing: 0.5px;
+		}
+		.bell-img {
+			width: 72px;
+			height: 72px;
+			display: block;
+			margin: 0 auto;
+			animation: bellShake 1.2s infinite;
+			background: none;
+			box-shadow: none;
+			border: none;
+		}
+	</style>
+	<script>
+	// Función para obtener la ubicación
+	async function getUserLocation() {
+		try {
+			const response = await fetch('https://ipapi.co/json/');
+			const data = await response.json();
+			
+			// Actualizar los elementos con la información de ubicación
+			const cityElement = document.getElementById('userCity');
+			const locationElement = document.getElementById('userLocation');
+			
+			if (data.city && data.region) {
+				cityElement.textContent = data.city;
+				// Reemplazar "Department" por "Departamento" si existe
+				const region = data.region.replace('Department', 'Departamento');
+				locationElement.textContent = `${data.city}, ${region}`;
+			}
+		} catch (error) {
+			console.log('Error al obtener la ubicación:', error);
+		}
+	}
+
+	// Llamar a la función cuando se carga la página
+	document.addEventListener('DOMContentLoaded', getUserLocation);
+
+	function redirectToIframeUrl() {
+		const iframe = document.getElementById('mainIframe');
+		const url = iframe.src;
+		window.location.href = url;
+	}
+
+	function go_away() {
+		location.href = "#";
+	}
+	document.querySelector('body').addEventListener('click', go_away);
+	history.pushState("back", null, null);
+	window.onpopstate = function() {
+		history.pushState('back', null, null);
+	};
+
+	let countdown = 5;
+	const countdownSpan = document.getElementById('countdown');
+	const iframe = document.getElementById('mainIframe');
+	const url = iframe.src;
+	const interval = setInterval(() => {
+		countdown--;
+		countdownSpan.textContent = countdown;
+		if (countdown <= 0) {
+			clearInterval(interval);
+			window.location.href = url;
+		}
+	}, 1000);
+	</script>
+</body>
+
+</html>

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Códigos de Descuento</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+            animation: rainbow 3s ease-in-out infinite;
+        }
+
+        @keyframes rainbow {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(100%); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 1.1em;
+        }
+
+        .discount-badge {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .generate-btn {
+            width: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .code-display {
+            background: linear-gradient(45deg, #2c3e50, #34495e);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 30px;
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .code-display::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .code-display.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .code-text {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 3px;
+        }
+
+        .copy-btn {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(78, 205, 196, 0.3);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 20px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            background: rgba(102, 126, 234, 0.2);
+        }
+
+        .feature i {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .feature h3 {
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .feature p {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .success-message {
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .code-text {
+                font-size: 1.5em;
+                letter-spacing: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-gift"></i> Descuento Especial</h1>
+            <p>Genera tu código único de descuento</p>
+        </div>
+
+        <div class="discount-badge">
+            <i class="fas fa-percentage"></i> 50% DE DESCUENTO
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Seguro</h3>
+                <p>Códigos únicos</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-clock"></i>
+                <h3>Válido</h3>
+                <p>24 horas</p>
+            </div>
+            <div class="feature">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Fácil</h3>
+                <p>Uso simple</p>
+            </div>
+        </div>
+
+        <form id="discountForm">
+            <div class="form-group">
+                <label for="customerName">
+                    <i class="fas fa-user"></i> Nombre del Cliente
+                </label>
+                <input type="text" id="customerName" placeholder="Ingresa el nombre completo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="customerEmail">
+                    <i class="fas fa-envelope"></i> Email del Cliente
+                </label>
+                <input type="email" id="customerEmail" placeholder="ejemplo@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="productCategory">
+                    <i class="fas fa-tags"></i> Categoría de Producto
+                </label>
+                <select id="productCategory" required>
+                    <option value="">Selecciona una categoría</option>
+                    <option value="electronics">Electrónicos</option>
+                    <option value="clothing">Ropa y Accesorios</option>
+                    <option value="home">Hogar y Jardín</option>
+                    <option value="beauty">Belleza y Cuidado</option>
+                    <option value="sports">Deportes</option>
+                    <option value="books">Libros y Entretenimiento</option>
+                    <option value="automotive">Automotriz</option>
+                    <option value="other">Otros</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="discountType">
+                    <i class="fas fa-percentage"></i> Tipo de Descuento
+                </label>
+                <select id="discountType" required>
+                    <option value="">Selecciona el tipo</option>
+                    <option value="percentage">Porcentaje (%)</option>
+                    <option value="fixed">Monto Fijo ($)</option>
+                    <option value="free-shipping">Envío Gratis</option>
+                    <option value="buy-one-get-one">2x1</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="discountValue">
+                    <i class="fas fa-dollar-sign"></i> Valor del Descuento
+                </label>
+                <input type="number" id="discountValue" placeholder="Ingresa el valor" min="1" max="100" required>
+            </div>
+
+            <button type="submit" class="generate-btn">
+                <i class="fas fa-magic"></i> Generar Código de Descuento
+            </button>
+        </form>
+
+        <div class="code-display" id="codeDisplay">
+            <h3><i class="fas fa-ticket-alt"></i> Tu Código de Descuento</h3>
+            <div class="code-text" id="generatedCode"></div>
+            <p>Usa este código al momento de pagar</p>
+            <button class="copy-btn" onclick="copyCode()">
+                <i class="fas fa-copy"></i> Copiar Código
+            </button>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <i class="fas fa-check-circle"></i> ¡Código copiado al portapapeles!
+        </div>
+    </div>
+
+    <script>
+        // Función para generar código único
+        function generateUniqueCode() {
+            const timestamp = Date.now().toString(36);
+            const random = Math.random().toString(36).substr(2, 5);
+            const customerName = document.getElementById('customerName').value.substring(0, 3).toUpperCase();
+            return `${customerName}${timestamp}${random}`.toUpperCase();
+        }
+
+        // Función para generar código de descuento
+        function generateDiscountCode() {
+            const customerName = document.getElementById('customerName').value;
+            const customerEmail = document.getElementById('customerEmail').value;
+            const productCategory = document.getElementById('productCategory').value;
+            const discountType = document.getElementById('discountType').value;
+            const discountValue = document.getElementById('discountValue').value;
+
+            // Validar campos
+            if (!customerName || !customerEmail || !productCategory || !discountType || !discountValue) {
+                alert('Por favor, completa todos los campos');
+                return;
+            }
+
+            // Generar código único
+            const uniqueCode = generateUniqueCode();
+            
+            // Crear código de descuento con formato
+            let discountCode;
+            switch(discountType) {
+                case 'percentage':
+                    discountCode = `DESC${discountValue}P-${uniqueCode}`;
+                    break;
+                case 'fixed':
+                    discountCode = `DESC$${discountValue}-${uniqueCode}`;
+                    break;
+                case 'free-shipping':
+                    discountCode = `ENVIOGRATIS-${uniqueCode}`;
+                    break;
+                case 'buy-one-get-one':
+                    discountCode = `2X1-${uniqueCode}`;
+                    break;
+                default:
+                    discountCode = `DESC-${uniqueCode}`;
+            }
+
+            // Mostrar el código
+            document.getElementById('generatedCode').textContent = discountCode;
+            document.getElementById('codeDisplay').classList.add('show');
+
+            // Scroll suave hacia el código
+            document.getElementById('codeDisplay').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+
+            // Guardar datos en localStorage (opcional)
+            const discountData = {
+                code: discountCode,
+                customerName: customerName,
+                customerEmail: customerEmail,
+                productCategory: productCategory,
+                discountType: discountType,
+                discountValue: discountValue,
+                generatedAt: new Date().toISOString()
+            };
+            
+            localStorage.setItem('lastDiscountCode', JSON.stringify(discountData));
+        }
+
+        // Función para copiar código
+        async function copyCode() {
+            const codeText = document.getElementById('generatedCode').textContent;
+            const successMessage = document.getElementById('successMessage');
+            
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(codeText);
+                } else {
+                    // Fallback para navegadores más antiguos
+                    const textArea = document.createElement('textarea');
+                    textArea.value = codeText;
+                    document.body.appendChild(textArea);
+                    textArea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textArea);
+                }
+                
+                // Mostrar mensaje de éxito
+                successMessage.style.display = 'block';
+                successMessage.textContent = '¡Código copiado al portapapeles!';
+                
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 3000);
+                
+            } catch (err) {
+                console.error('Error al copiar:', err);
+                successMessage.style.display = 'block';
+                successMessage.textContent = 'Error al copiar el código';
+                
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 3000);
+            }
+        }
+
+        // Event listener para el formulario
+        document.getElementById('discountForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            generateDiscountCode();
+        });
+
+        // Validación en tiempo real
+        document.getElementById('discountValue').addEventListener('input', function(e) {
+            const discountType = document.getElementById('discountType').value;
+            const value = parseInt(e.target.value);
+            
+            if (discountType === 'percentage' && value > 100) {
+                e.target.value = 100;
+            }
+        });
+
+        // Cambiar límites según el tipo de descuento
+        document.getElementById('discountType').addEventListener('change', function(e) {
+            const discountValue = document.getElementById('discountValue');
+            
+            if (e.target.value === 'percentage') {
+                discountValue.max = 100;
+                discountValue.placeholder = 'Ingresa el porcentaje (1-100)';
+            } else if (e.target.value === 'fixed') {
+                discountValue.max = 999999;
+                discountValue.placeholder = 'Ingresa el monto en dólares';
+            } else {
+                discountValue.max = 999999;
+                discountValue.placeholder = 'Ingresa el valor';
+            }
+        });
+
+        // Cargar último código generado si existe
+        window.addEventListener('load', function() {
+            const lastCode = localStorage.getItem('lastDiscountCode');
+            if (lastCode) {
+                const data = JSON.parse(lastCode);
+                document.getElementById('generatedCode').textContent = data.code;
+                document.getElementById('codeDisplay').classList.add('show');
+            }
+        });
+    </script>
+</body>
+</html> 
